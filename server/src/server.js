@@ -1,0 +1,30 @@
+const express = require("express");
+
+const productRouter = require("./modules/products/router");
+
+const app = express();
+
+app.use(express.json());
+app.use("/products", productRouter);
+
+app.get("/", (req, res) => {
+  res.status(200).send({ success: true, status: "ok" });
+});
+
+app.use((req, res) => {
+  res.status(404).send({
+    success: false,
+    message: "Route Not Found",
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.log(err);
+
+  res.status(500).send({
+    success: false,
+    message: "Internal Server Error",
+  });
+});
+
+module.exports = app;
