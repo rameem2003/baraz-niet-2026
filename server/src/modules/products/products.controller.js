@@ -1,6 +1,7 @@
 // const products = require("../../../data/products");
 
 const productModel = require("./product.model");
+const { productValidatorSchema } = require("./product.validator");
 
 // module.exports = products;
 
@@ -15,12 +16,32 @@ const allProductsController = async (req, res) => {
 };
 
 const createNewProduct = async (req, res) => {
-  let data = req.body;
+  // let data = req.body;
+
+  console.log(req);
+
+  let { data, error } = productValidatorSchema.safeParse(req.body);
+
+  if (error) {
+    return res.status(400).send({
+      success: false,
+      message: JSON.parse(error.message)[0].message,
+    });
+  }
+
+  if (!req.file.filename) {
+    return res.status(400).send({
+      success: false,
+      message: "Must upload an image file",
+    });
+  }
 
   let newProduct = productModel({
     name: data.name,
+    category: data.category,
     price: data.price,
     stock: data.stock,
+    image: `http://localhost:5000/product/${req.file.filename}`,
   });
 
   await newProduct.save();
@@ -29,6 +50,28 @@ const createNewProduct = async (req, res) => {
     success: true,
     message: "Created New Product",
     data: newProduct,
+  });
+};
+
+const updateProduct = async (req, res) => {
+  let { id } = req.params;
+  let { data, error } = productValidatorSchema.safeParse(req.body);
+
+  if (error) {
+    return res.status(400).send({
+      success: false,
+      message: JSON.parse(error.message)[0].message,
+    });
+  }
+
+  let targetProduct = await productModel.findByIdAndUpdate(id, data, {
+    new: true,
+  });
+
+  res.status(200).send({
+    success: true,
+    message: "Updated Product Success",
+    data: targetProduct,
   });
 };
 
@@ -45,4 +88,9 @@ const deleteProduct = async (req, res) => {
   });
 };
 
-module.exports = { allProductsController, createNewProduct, deleteProduct };
+module.exports = {
+  allProductsController,
+  createNewProduct,
+  updateProduct,
+  deleteProduct,
+};

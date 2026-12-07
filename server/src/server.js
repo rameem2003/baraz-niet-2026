@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const path = require("path");
 
 const productRouter = require("./modules/products/router");
 const connectDb = require("../config/db");
@@ -8,6 +9,10 @@ const app = express();
 connectDb();
 
 app.use(express.json());
+app.use(
+  "/product",
+  express.static(path.join(__dirname, "../", "upload/products")),
+);
 app.use("/products", productRouter);
 
 app.get("/", (req, res) => {
@@ -26,7 +31,7 @@ app.use((err, req, res, next) => {
 
   res.status(500).send({
     success: false,
-    message: "Internal Server Error",
+    message: "Internal Server Error" + err,
   });
 });
 
