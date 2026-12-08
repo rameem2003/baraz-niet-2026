@@ -1,7 +1,11 @@
+import Container from "../components/common/Container";
+
 const Home = () => {
   return (
     <div>
-      Home
+<Container>
+  Home
+</Container>
     </div>
   );
 };
