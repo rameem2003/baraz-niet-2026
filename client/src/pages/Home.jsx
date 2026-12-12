@@ -1,11 +1,10 @@
 import Container from "../components/common/Container";
+import HomeBanner from "../components/HomeBanner";
 
 const Home = () => {
   return (
     <div>
-<Container>
-  Home
-</Container>
+      <HomeBanner />
     </div>
   );
 };
