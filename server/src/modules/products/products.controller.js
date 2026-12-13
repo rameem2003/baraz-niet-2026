@@ -1,12 +1,13 @@
 // const products = require("../../../data/products");
 
+const categoryModel = require("../category/category.model");
 const productModel = require("./product.model");
 const { productValidatorSchema } = require("./product.validator");
 
 // module.exports = products;
 
 const allProductsController = async (req, res) => {
-  let allProducts = await productModel.find();
+  let allProducts = await productModel.find().populate("category");
 
   res.status(200).send({
     success: true,
@@ -17,8 +18,6 @@ const allProductsController = async (req, res) => {
 
 const createNewProduct = async (req, res) => {
   // let data = req.body;
-
-  console.log(req);
 
   let { data, error } = productValidatorSchema.safeParse(req.body);
 
@@ -42,6 +41,13 @@ const createNewProduct = async (req, res) => {
     price: data.price,
     stock: data.stock,
     image: `http://localhost:5000/product/${req.file.filename}`,
+  });
+
+  // update the category to load new product
+  await categoryModel.findByIdAndUpdate(newProduct.category, {
+    $push: {
+      products: newProduct.id,
+    },
   });
 
   await newProduct.save();
