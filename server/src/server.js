@@ -4,6 +4,7 @@ const path = require("path");
 
 const productRouter = require("./modules/products/router");
 const categoryRouter = require("./modules/category/category.router");
+const authRouter = require("./modules/auth/auth.router");
 const connectDb = require("../config/db");
 
 const app = express();
@@ -17,6 +18,7 @@ app.use(
 // api routes connected
 app.use("/products", productRouter);
 app.use("/category", categoryRouter);
+app.use("/auth", authRouter);
 
 app.get("/", (req, res) => {
   res.status(200).send({ success: true, status: "ok" });
