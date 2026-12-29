@@ -17,4 +17,16 @@ const authValidatorSchema = z.object({
     .max(8, { message: "Password at most 8 char long" }),
 });
 
-module.exports = { authValidatorSchema };
+const loginValidator = z.object({
+  email: z
+    .string({ message: "Email must be string" })
+    .trim()
+    .email({ message: "Invalid email" }),
+
+  password: z
+    .string({ message: "User name must be string" })
+    .min(6, { message: "Password at least 6 char long" })
+    .max(8, { message: "Password at most 8 char long" }),
+});
+
+module.exports = { authValidatorSchema, loginValidator };
