@@ -5,11 +5,11 @@ import ProductCarosel from "../components/ProductCarosel";
 
 const Home = () => {
   return (
-    <div>
+    <>
       <HomeBanner />
       <HomeCategory />
       <ProductCarosel />
-    </div>
+    </>
   );
 };
 
