@@ -6,6 +6,8 @@ const {
   updateProduct,
 } = require("./products.controller");
 const createFileUploadMiddleware = require("../../middlewares/fileupload");
+const auth = require("../../middlewares/auth");
+const { admin } = require("../../middlewares/rbac");
 
 let upload = createFileUploadMiddleware("product");
 
@@ -13,10 +15,10 @@ const router = express.Router();
 
 router.get("/all", allProductsController);
 
-router.post("/create", upload.single("image"), createNewProduct);
+router.post("/create", auth, admin, upload.single("image"), createNewProduct);
 
-router.put("/:id", updateProduct);
+router.put("/:id", auth, admin, updateProduct);
 
-router.delete("/:id", deleteProduct);
+router.delete("/:id", auth, admin, deleteProduct);
 
 module.exports = router;

@@ -23,7 +23,7 @@ const createCategory = async (req, res) => {
   try {
     let { data, error } = categoryValidatorSchema.safeParse(req.body);
 
-    console.log(error);
+    // console.log(error);
 
     if (error) {
       return res.status(400).send({
@@ -38,7 +38,7 @@ const createCategory = async (req, res) => {
 
     await newCategory.save();
 
-    res.status(201).send({
+    return res.status(201).send({
       success: true,
       message: "Created New Category",
       data: newCategory,

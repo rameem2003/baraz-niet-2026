@@ -1,5 +1,6 @@
 require("dotenv").config();
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const path = require("path");
 
 const productRouter = require("./modules/products/router");
@@ -10,6 +11,7 @@ const connectDb = require("../config/db");
 const app = express();
 connectDb();
 
+app.use(cookieParser());
 app.use(express.json());
 app.use(
   "/product",
